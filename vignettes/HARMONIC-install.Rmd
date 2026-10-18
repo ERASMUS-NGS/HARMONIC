@@ -88,6 +88,6 @@ cp RAWcount_DIFF.txt RAWcount.txt
 ```{bash, eval=FALSE}
 install.packages("remotes")
 remotes::install_github("ERASMUSlab/HARMONIC") 
-library(HARMONIC)
+library(haRmonic)
 ```
 

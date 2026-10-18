@@ -2,7 +2,7 @@
 
 ``` r
 
-library(HARMONIC)
+library(haRmonic)
 ```
 
     #> R version 4.4.3 (2025-02-28)
