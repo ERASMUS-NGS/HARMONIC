@@ -1,13 +1,13 @@
 Package: haRmonic
 Title: HARMONIC: Hierarchy-based Active-tree Redundancy-Minimized ONtology Integrative Comparator
-Version: 0.99.0
+Version: 1.0.1
 Authors@R: c(
     person("Seung Gwa", "Park",
            email = "madirene@snu.ac.kr",
            role = c("aut", "cre")),
     person("Sehwan", "Ahn",
            role = c("aut")))
-Description: HARMONIC is an R package for Gene Ontology (GO) Biological Process enrichment analysis that reduces redundancy in top-ranked results by restructuring enriched terms into ontology-guided term trees based on the GO DAG. It defines and filters “active trees” using coverage/consistency criteria to suppress structurally driven false positives arising from hierarchical dependencies. HARMONIC supports single- and multiple-case study designs by integrating enrichment outputs across conditions, providing scoring options and visualization utilities to summarize common and condition-specific biological processes. Optional features include ORA-style soft filtering and fold-change-aware weighting for tree and term prioritization.
+Description: HARMONIC is an R package for Gene Ontology (GO) Biological Process enrichment analysis that reduces redundancy in top-ranked results by restructuring enriched terms into ontology-guided term trees based on the GO DAG. It defines and filters “active trees” using coverage/consistency criteria to suppress structurally driven false positives arising from hierarchical dependencies. HARMONIC supports single- and multiple-case study designs by integrating enrichment outputs across conditions, providing scoring options and visualization utilities to summarize common and condition-specific biological processes. Tree and term scores are weighted by the fold changes of the input DEGs, and a broad DEG setting (|fold change| >= 1.5) is available in addition to the default standard setting (|fold change| >= 2).
 URL: https://erasmuslab.github.io/HARMONIC, https://github.com/ERASMUSlab/HARMONIC
 BugReports: https://github.com/ERASMUSlab/HARMONIC/issues
 License: MIT + file LICENSE

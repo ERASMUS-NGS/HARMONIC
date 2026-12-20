@@ -140,7 +140,7 @@ DEG = utils::read.table(DEG[1,1], sep="\t", header=T, fill=TRUE)
 DEG[,3] = 2^abs(DEG[,3])
 DEG = inner_join(DEG,gene,by="gene")
 
-DATA_RAW_DF[i,5] = 1/(log10(DATA_RAW_DF[i,2])*(-1))*median(DEG[,3])
+DATA_RAW_DF[i,5] = (if(DATA_RAW_DF[i,2] < 1){1/(log10(DATA_RAW_DF[i,2])*(-1))}else if(any(GO_RAW[,5] < 1)){max(1/(log10(GO_RAW[which(GO_RAW[,5] < 1),5])*(-1)))}else{1})*median(DEG[,3])
     }
 
 
@@ -329,7 +329,7 @@ DEG_list_path = paste0(filepath,"/",DEG_list_name)
         DEG[,3] = 2^abs(DEG[,3])
         DEG = inner_join(DEG,gene,by="gene")
         
-        DATA_RAW_DF[i,5] = 1/(log10(DATA_RAW_DF[i,2])*(-1))*median(DEG[,3])
+        DATA_RAW_DF[i,5] = (if(DATA_RAW_DF[i,2] < 1){1/(log10(DATA_RAW_DF[i,2])*(-1))}else if(any(GO_RAW[,5] < 1)){max(1/(log10(GO_RAW[which(GO_RAW[,5] < 1),5])*(-1)))}else{1})*median(DEG[,3])
     }
 
 
@@ -522,7 +522,7 @@ DEG_list_path = paste0(filepath,"/",DEG_list_name)
         DEG[,3] = 2^abs(DEG[,3])
         DEG = inner_join(DEG,gene,by="gene")
         
-        DATA_RAW_DF[i,5] = 1/(log10(DATA_RAW_DF[i,2])*(-1))*median(DEG[,3])
+        DATA_RAW_DF[i,5] = (if(DATA_RAW_DF[i,2] < 1){1/(log10(DATA_RAW_DF[i,2])*(-1))}else if(any(GO_RAW[,5] < 1)){max(1/(log10(GO_RAW[which(GO_RAW[,5] < 1),5])*(-1)))}else{1})*median(DEG[,3])
     }
 
 

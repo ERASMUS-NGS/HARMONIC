@@ -121,7 +121,7 @@ HARMONIC_TERM_PLOT_forSINGLE <- function(filepath,
       DEG[,3] <- 2^abs(DEG[,3])
       DEG <- dplyr::inner_join(DEG, gene, by="gene")
 
-      DATA_RAW_DF[i,5] <- 1/(log10(DATA_RAW_DF[i,2])*(-1))*stats::median(DEG[,3])
+      DATA_RAW_DF[i,5] <- (if(DATA_RAW_DF[i,2] < 1){1/(log10(DATA_RAW_DF[i,2])*(-1))}else if(any(GO_RAW[,5] < 1)){max(1/(log10(GO_RAW[which(GO_RAW[,5] < 1),5])*(-1)))}else{1})*stats::median(DEG[,3])
     }
 
     DATA_RAW_DF <- DATA_RAW_DF[which(DATA_RAW_DF[,4] == clusternum),]
@@ -293,7 +293,7 @@ HARMONIC_TERM_PLOT_forSINGLE <- function(filepath,
       DEG <- utils::read.table(DEG[1,1], sep="\t", header=TRUE, fill=TRUE)
 
       DEG <- dplyr::inner_join(DEG, gene, by="gene")
-      DATA_RAW_DF[i,5] <- 1/(log10(DATA_RAW_DF[i,2])*(-1))*stats::median(DEG[,3])
+      DATA_RAW_DF[i,5] <- (if(DATA_RAW_DF[i,2] < 1){1/(log10(DATA_RAW_DF[i,2])*(-1))}else if(any(GO_RAW[,5] < 1)){max(1/(log10(GO_RAW[which(GO_RAW[,5] < 1),5])*(-1)))}else{1})*stats::median(DEG[,3])
     }
 
     DATA_RAW_DF <- DATA_RAW_DF[which(DATA_RAW_DF[,4] == clusternum),]

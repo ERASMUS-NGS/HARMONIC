@@ -151,7 +151,7 @@ HARMONIC_TREE_PLOT_forSINGLE <- function(filepath,
 
         DEG <- dplyr::inner_join(DEG, gene, by = "gene")
 
-        DATA_RAW_DF[i, 5] <- 1 / (log10(DATA_RAW_DF[i, 2]) * (-1)) * stats::median(DEG[, 3])
+        DATA_RAW_DF[i, 5] <- (if (DATA_RAW_DF[i, 2] < 1) {1 / (log10(DATA_RAW_DF[i, 2]) * (-1))} else if (any(GO_RAW[, 5] < 1)) {max(1 / (log10(GO_RAW[which(GO_RAW[, 5] < 1), 5]) * (-1)))} else {1}) * stats::median(DEG[, 3])
     }
 
     i <- 1L

@@ -97,7 +97,7 @@ HARMONIC_COMPARE_SINGLE = function(input_TERMLISTING,
     if(nrow(Description_genelist)>0){
         colnames(Description_genelist) = "gene"
         Description_genelist = dplyr::inner_join(Description_genelist,DEG_RAW,by="gene")
-        TREEset[w,(e+1)] = 1/(log10(TREEset[w,(e+1)])*(-1))*median(abs(Description_genelist[,3]))
+        TREEset[w,(e+1)] = (if(TREEset[w,(e+1)] < 1){1/(log10(TREEset[w,(e+1)])*(-1))}else if(any(GO_RAW[,5] < 1)){max(1/(log10(GO_RAW[which(GO_RAW[,5] < 1),5])*(-1)))}else{1})*median(abs(Description_genelist[,3]))
         }
         }
             HARMONIC_TERM[i,2] = mean(TREEset[[2]][TREEset[[2]] != 0])
